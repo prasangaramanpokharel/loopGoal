@@ -4,3 +4,26 @@ dist/
 *.tmp
 frontend/
 docs/preview/*.tmp
+
+# Additional safety ignores
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+build/
+release/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+ENV/
+*.sst
+*.onnx
+.DS_Store
+.dfx/
+**/.dfx/
+.mops/
+**/.mops/

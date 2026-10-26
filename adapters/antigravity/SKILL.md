@@ -49,6 +49,19 @@ When the user invokes `/loopgoal [goal]`, the agent MUST NOT guess or assume fil
      "completed_files": []
    }
    ```
+5. **Auto-Start Livefeed Background Daemon (`.loopgoal/livefeed.json`)**:
+   - The agent MUST ensure the livefeed daemon is active in the background for sub-second 0ms verification.
+   - Check if `.loopgoal/livefeed.json` exists and is fresh (< 10 seconds).
+   - If not active, start the daemon in the background:
+     ```bash
+     nohup loopgoal daemon > /dev/null 2>&1 &
+     ```
+     or via npx:
+     ```bash
+     nohup npx loopgoal daemon > /dev/null 2>&1 &
+     ```
+     (Or run a single check cycle: `loopgoal daemon --once` / `npx loopgoal daemon --once`).
+   - With the background watcher active, the agent never waits on slow test suites and reads `.loopgoal/livefeed.json` in under 2ms throughout every iteration.
 
 ---
 
@@ -154,7 +167,21 @@ LoopGoal includes an auto-detecting, polyglot background daemon (`loopgoal-daemo
    - When failing, the token is automatically revoked to prevent accidental commits.
 4. **Stale Feed Protection**:
    - Each cycle increments `heartbeat` and updates `updatedAt` (ISO timestamp).
-   - If `livefeed.json` is older than 10 seconds or absent, the agent falls back to running `loopgoal verify`.
+   - If `livefeed.json` is older than 10 seconds or absent, the agent automatically starts the daemon or runs `loopgoal verify`.
+
+### Background Daemon Launch Commands
+```bash
+# Start background watcher (detached, runs continuously in background):
+nohup loopgoal daemon > /dev/null 2>&1 &
+# Or via npx:
+nohup npx loopgoal daemon > /dev/null 2>&1 &
+
+# Run a single synchronous cycle:
+loopgoal daemon --once
+
+# Inspect status:
+loopgoal livefeed
+```
 
 ---
 
@@ -172,8 +199,9 @@ For EVERY file in `"remaining_queue"`, follow this strict 7-step sequence:
 - Do NOT touch unrelated files in the same iteration (out-of-scope edits are blocked).
 
 ### Step 3: Run Zero-Trust Empirical Verification
-- **Fast Path**: Check `.loopgoal/livefeed.json`. If fresh and `canCommit === true`, verification is already complete and token is unlocked!
-- **Standard Path**: If livefeed is failing or inactive, inspect condensed errors or run `loopgoal verify` to produce `.loopgoal/verified.token`.
+- **Fast Path**: Check `.loopgoal/livefeed.json`. If fresh (< 10s) and `canCommit === true`, verification is already complete and token is unlocked!
+  - If `.loopgoal/livefeed.json` is missing, start the background daemon: `nohup loopgoal daemon > /dev/null 2>&1 &` or run `loopgoal daemon --once`.
+- **Standard Path**: If livefeed is failing, read condensed 5-line JSON errors (`line`, `col`, `message`), fix the target file immediately, or run `loopgoal verify` to produce `.loopgoal/verified.token`.
 - Base success strictly on empirical command logs and zero-exit codes.
 - If verification fails:
   - Analyze exact error log output.

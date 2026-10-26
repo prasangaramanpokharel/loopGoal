@@ -162,7 +162,14 @@ try {
   if (fs.existsSync(mainGoPath)) {
     console.log('\n\x1b[33mCompiling and installing native Go loopgoal supervisor...\x1b[0m');
     execSync(`go install ./cmd/loopgoal`, { cwd: ROOT_DIR, stdio: 'inherit' });
-    console.log(' \x1b[32m✓\x1b[0m Native Go CLI compiled & installed to ~/go/bin/loopgoal');
+    const goBinPath = path.join(HOME, 'go', 'bin', process.platform === 'win32' ? 'loopgoal.exe' : 'loopgoal');
+    const localBinDir = path.join(HOME, '.local', 'bin');
+    const localBinPath = path.join(localBinDir, process.platform === 'win32' ? 'loopgoal.exe' : 'loopgoal');
+    if (fs.existsSync(goBinPath)) {
+      ensureDir(localBinDir);
+      try { copyFile(goBinPath, localBinPath); } catch {}
+    }
+    console.log(' \x1b[32m✓\x1b[0m Native Go CLI compiled & installed to ~/go/bin/loopgoal and ~/.local/bin/loopgoal');
     goCliInstalled = true;
   }
 } catch {

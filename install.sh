@@ -75,7 +75,9 @@ fi
 if command -v go &> /dev/null; then
     echo -e "${YELLOW}Go detected! Installing native loopgoal CLI...${NC}"
     go install github.com/prasangapokharel/loopGoal/cmd/loopgoal@latest 2>/dev/null || true
-    echo -e " ${GREEN}✓${NC} Native CLI installed to ~/go/bin/loopgoal"
+    mkdir -p "${HOME}/.local/bin"
+    cp -f "${HOME}/go/bin/loopgoal" "${HOME}/.local/bin/loopgoal" 2>/dev/null || true
+    echo -e " ${GREEN}✓${NC} Native CLI installed to ~/go/bin/loopgoal and ~/.local/bin/loopgoal"
 else
     # Fetch precompiled binary for current OS/architecture
     OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
