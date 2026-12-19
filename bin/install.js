@@ -182,7 +182,7 @@ if (!goCliInstalled) {
     const arch = process.arch === 'arm64' ? 'arm64' : 'amd64';
     const ext = plat === 'windows' ? 'zip' : 'tar.gz';
     const binExt = plat === 'windows' ? '.exe' : '';
-    const releaseUrl = `https://github.com/prasangapokharel/loopGoal/releases/latest/download/loopgoal-${plat}-${arch}.${ext}`;
+    const releaseUrl = `https://github.com/prasangaramanpokharel/loopGoal/releases/latest/download/loopgoal-${plat}-${arch}.${ext}`;
     const targetDir = path.join(HOME, '.local', 'bin');
     ensureDir(targetDir);
     const targetBin = path.join(targetDir, `loopgoal${binExt}`);

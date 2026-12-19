@@ -25,7 +25,7 @@ EOF
 echo -e " LoopGoal — Autonomous Development Loop for AI Coding Agents${NC}\n"
 
 HOME_DIR="${HOME}"
-REPO_RAW="https://raw.githubusercontent.com/prasangapokharel/loopGoal/main"
+REPO_RAW="https://raw.githubusercontent.com/prasangaramanpokharel/loopGoal/main"
 
 # 1. Antigravity & Gemini Global Configuration
 echo -e "${YELLOW}Installing Google Antigravity & Gemini plugin...${NC}"
@@ -74,7 +74,7 @@ fi
 # 5. Native Go CLI supervisor installation
 if command -v go &> /dev/null; then
     echo -e "${YELLOW}Go detected! Installing native loopgoal CLI...${NC}"
-    go install github.com/prasangapokharel/loopGoal/cmd/loopgoal@latest 2>/dev/null || true
+    go install github.com/prasangaramanpokharel/loopGoal/cmd/loopgoal@latest 2>/dev/null || true
     mkdir -p "${HOME}/.local/bin"
     cp -f "${HOME}/go/bin/loopgoal" "${HOME}/.local/bin/loopgoal" 2>/dev/null || true
     echo -e " ${GREEN}✓${NC} Native CLI installed to ~/go/bin/loopgoal and ~/.local/bin/loopgoal"
@@ -89,7 +89,7 @@ else
 
     BIN_DIR="${HOME}/.local/bin"
     mkdir -p "${BIN_DIR}"
-    RELEASE_URL="https://github.com/prasangapokharel/loopGoal/releases/latest/download/loopgoal-${OS}-${ARCH}.tar.gz"
+    RELEASE_URL="https://github.com/prasangaramanpokharel/loopGoal/releases/latest/download/loopgoal-${OS}-${ARCH}.tar.gz"
 
     echo -e "${YELLOW}Downloading pre-compiled LoopGoal binary for ${OS}/${ARCH}...${NC}"
     if curl -fsSL "${RELEASE_URL}" -o /tmp/loopgoal.tar.gz 2>/dev/null; then
@@ -101,7 +101,7 @@ else
             echo -e "   ${YELLOW}Hint:${NC} Add ${BIN_DIR} to your PATH: export PATH=\"\$PATH:${BIN_DIR}\""
         fi
     else
-        echo -e " ${YELLOW}!${NC} In-agent skills (/loopgoal) are active! To compile CLI manually: go install github.com/prasangapokharel/loopGoal/cmd/loopgoal@latest"
+        echo -e " ${YELLOW}!${NC} In-agent skills (/loopgoal) are active! To compile CLI manually: go install github.com/prasangaramanpokharel/loopGoal/cmd/loopgoal@latest"
     fi
 fi
 

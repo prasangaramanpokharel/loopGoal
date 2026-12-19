@@ -15,7 +15,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/prasangapokharel/loopGoal.git"
+    "url": "git+https://github.com/prasangaramanpokharel/loopGoal.git"
   },
   "keywords": [
     "ai-agent",
@@ -37,9 +37,9 @@
   "author": "Prasanga Pokharel",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/prasangapokharel/loopGoal/issues"
+    "url": "https://github.com/prasangaramanpokharel/loopGoal/issues"
   },
-  "homepage": "https://github.com/prasangapokharel/loopGoal#readme",
+  "homepage": "https://github.com/prasangaramanpokharel/loopGoal#readme",
   "files": [
     "bin",
     "plugins",

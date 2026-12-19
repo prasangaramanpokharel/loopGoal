@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme/logo.png" alt="LoopGoal Logo" width="140" height="140" />
+  <img src="https://raw.githubusercontent.com/prasangaramanpokharel/loopGoal/main/docs/readme/logo.png" alt="LoopGoal Logo" width="140" height="140" />
 </p>
 
 <h1 align="center">LoopGoal</h1>
@@ -11,9 +11,9 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/loopgoal"><img src="https://img.shields.io/npm/v/loopgoal.svg?style=flat-square&color=black" alt="npm version" /></a>
   <a href="https://skills.sh"><img src="https://img.shields.io/badge/skills.sh-loopgoal-000000?style=flat-square&logo=vercel" alt="skills.sh" /></a>
-  <a href="https://github.com/prasangapokharel/loopGoal/releases"><img src="https://img.shields.io/github/v/release/prasangapokharel/loopGoal?style=flat-square&color=blue" alt="GitHub release" /></a>
+  <a href="https://github.com/prasangaramanpokharel/loopGoal/releases"><img src="https://img.shields.io/github/v/release/prasangaramanpokharel/loopGoal?style=flat-square&color=blue" alt="GitHub release" /></a>
   <a href="https://go.dev"><img src="https://img.shields.io/badge/go-1.24+-00ADD8?style=flat-square&logo=go" alt="Go Version" /></a>
-  <a href="https://github.com/prasangapokharel/loopGoal/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg?style=flat-square" alt="License" /></a>
+  <a href="https://github.com/prasangaramanpokharel/loopGoal/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg?style=flat-square" alt="License" /></a>
 </p>
 
 ---
@@ -108,7 +108,7 @@ LoopGoal operates across three integrated levels — choose the one that fits yo
 ### 1. Via Skills.sh (AI Agent Skills Ecosystem)
 Install directly into your agent environment using the open agent skills registry:
 ```bash
-npx skills add prasangapokharel/loopGoal
+npx skills add prasangaramanpokharel/loopGoal
 ```
 
 ### 2. Via NPX / NPM (Universal One-Click)
@@ -123,16 +123,16 @@ npm install -g loopgoal
 
 ### 3. Via Curl Installer (macOS & Linux)
 ```bash
-curl -fsSL https://raw.githubusercontent.com/prasangapokharel/loopGoal/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/prasangaramanpokharel/loopGoal/main/install.sh | bash
 ```
 
 ### 4. Via Go
 ```bash
-go install github.com/prasangapokharel/loopGoal/cmd/loopgoal@latest
+go install github.com/prasangaramanpokharel/loopGoal/cmd/loopgoal@latest
 ```
 
 ### 5. Precompiled Standalone Binaries
-Download standalone release archives for Linux (`amd64`, `arm64`), macOS (`amd64`, `arm64` Apple Silicon), and Windows from the [GitHub Releases Page](https://github.com/prasangapokharel/loopGoal/releases/latest).
+Download standalone release archives for Linux (`amd64`, `arm64`), macOS (`amd64`, `arm64` Apple Silicon), and Windows from the [GitHub Releases Page](https://github.com/prasangaramanpokharel/loopGoal/releases/latest).
 
 ---
 
@@ -462,4 +462,4 @@ Every commit is gated by our comprehensive test suite:
 
 ## License
 
-MIT © [Prasanga Pokharel](https://github.com/prasangapokharel)
+MIT © [Prasanga Pokharel](https://github.com/prasangaramanpokharel)
