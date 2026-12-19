@@ -1,6 +1,6 @@
 {
   "name": "loopgoal",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Autonomous development loop plugin & CLI supervisor for AI coding agents (Antigravity, Gemini, Claude Code, Codex, Cursor)",
   "main": "bin/loopgoal.js",
   "bin": {
